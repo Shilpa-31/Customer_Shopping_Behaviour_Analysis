@@ -9,7 +9,7 @@ This project analyses customer shopping data using Python, PostgreSQL and Power 
 ## Tools
 
 - **Python** (pandas, scikit-learn, matplotlib, seaborn) for cleaning, EDA and K-Means segmentation
-- **PostgreSQL** (via SQLAlchemy) for storage and SQL analysis
+- **PostgreSQL** for storage and SQL analysis
 - **Power BI** for the dashboard
 
 ## Project structure
@@ -32,7 +32,7 @@ This project analyses customer shopping data using Python, PostgreSQL and Power 
 1. **Clean and explore** (notebook): standardise column names, drop `promo_code_used` (identical to `discount_applied`), add an `age_group` column.
 2. **Load to PostgreSQL** as the table `customer_shopping_behavior`.
 3. **Feature engineering** (`feature_engineering.sql`): map purchase frequency to a yearly score (`freq_score`), then create the `customer_final` view with two flags: `high_spender` marks a single purchase of $81 or more (the 75th percentile of purchase amount, not lifetime spend), and `high_frequency` marks customers who buy at least fortnightly (score of 26 or more), about 42% of customers.
-4. **SQL analysis** (`analysis_queries.sql`, `segmentation_queries.sql`).
+4. **SQL analysis** (`analysis_queries.sql`, `segmentation_queries.sql`). 
 5. **Segmentation** (notebook): K-Means (k = 4) groups customers by purchase amount, frequency and previous purchases. Each cluster is named from its averages, so the names stay correct if cluster numbers change between runs.
 6. **Dashboard** in Power BI, with slicers for subscription status, gender, category and shipping type.
 
@@ -47,6 +47,8 @@ This project analyses customer shopping data using Python, PostgreSQL and Power 
   - **Low-Value Customers** (1,060): lowest spend, about $37 per purchase
   - **VIP Customers** (1,036): highest spend, about $81 per purchase, buying roughly monthly
   - **Frequent Buyers** (539): all buy weekly
+ 
+![Dashboard](dashboard/customer_behavior_dashboard.pdf)    
 
 ## How to use
 
@@ -59,7 +61,3 @@ This project analyses customer shopping data using Python, PostgreSQL and Power 
 4. Run `sql/feature_engineering.sql` to create the `customer_final` view, then finish the notebook.
 5. Run the queries in `sql/analysis_queries.sql` and `sql/segmentation_queries.sql`.
 6. Open `dashboard/customer_behavior_dashboard.pbix` in Power BI Desktop, or view the PDF export.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
